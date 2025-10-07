@@ -1,0 +1,61 @@
+[
+  {
+    "id": "C_GETS",
+    "language": "C",
+    "description": "Use of gets() is inherently unsafe.",
+    "severity": "CRITICAL",
+    "cwe": "CWE-242",
+    "patterns": [
+      "\\bgets\\s*\\("
+    ],
+    "recommendedFix": "Use fgets() with size limits.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/242.html"
+    ]
+  },
+  {
+    "id": "C_STRCPY_ETC",
+    "language": "C",
+    "description": "Unsafe string copy/concat (strcpy/strcat/sprintf).",
+    "severity": "HIGH",
+    "cwe": "CWE-120",
+    "patterns": [
+      "\\bstrcpy\\s*\\(",
+      "\\bstrcat\\s*\\(",
+      "\\bsprintf\\s*\\("
+    ],
+    "recommendedFix": "Use strncpy/strncat/snprintf with bounds.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/120.html"
+    ]
+  },
+  {
+    "id": "C_SCANF_NO_LIMIT",
+    "language": "C",
+    "description": "scanf with %s format can overflow buffers.",
+    "severity": "HIGH",
+    "cwe": "CWE-120",
+    "patterns": [
+      "scanf\\s*\\(.*%s"
+    ],
+    "recommendedFix": "Specify width limits in format string or use fgets().",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/120.html"
+    ]
+  },
+  {
+    "id": "C_SYSTEM_POPEN",
+    "language": "C",
+    "description": "system()/popen() may lead to command injection.",
+    "severity": "HIGH",
+    "cwe": "CWE-78",
+    "patterns": [
+      "\\bsystem\\s*\\(",
+      "\\bpopen\\s*\\("
+    ],
+    "recommendedFix": "Avoid executing shell commands with untrusted input.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ]
+  }
+]

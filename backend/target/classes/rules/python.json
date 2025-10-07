@@ -1,0 +1,101 @@
+[
+  {
+    "id": "PY_EVAL_EXEC",
+    "language": "PYTHON",
+    "description": "Use of eval/exec is dangerous and can lead to code execution.",
+    "severity": "CRITICAL",
+    "cwe": "CWE-94",
+    "patterns": [
+      "\\beval\\s*\\(",
+      "\\bexec\\s*\\("
+    ],
+    "recommendedFix": "Avoid eval/exec. Use safe parsers or mapping.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/94.html"
+    ]
+  },
+  {
+    "id": "PY_SUBPROCESS_SHELL_TRUE",
+    "language": "PYTHON",
+    "description": "subprocess with shell=True can lead to command injection.",
+    "severity": "HIGH",
+    "cwe": "CWE-78",
+    "patterns": [
+      "subprocess\\.(Popen|call|run)\\(.*?shell\\s*=\\s*True"
+    ],
+    "recommendedFix": "Pass args list without shell, validate inputs.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ]
+  },
+  {
+    "id": "PY_PICKLE_DESERIALIZATION",
+    "language": "PYTHON",
+    "description": "Insecure deserialization using pickle.",
+    "severity": "HIGH",
+    "cwe": "CWE-502",
+    "patterns": [
+      "pickle\\.(load|loads)\\("
+    ],
+    "recommendedFix": "Avoid pickle for untrusted data.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/502.html"
+    ]
+  },
+  {
+    "id": "PY_YAML_UNSAFE_LOAD",
+    "language": "PYTHON",
+    "description": "yaml.load without SafeLoader can execute arbitrary code.",
+    "severity": "HIGH",
+    "cwe": "CWE-94",
+    "patterns": [
+      "yaml\\.load\\s*\\("
+    ],
+    "recommendedFix": "Use yaml.safe_load or specify SafeLoader.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/94.html"
+    ]
+  },
+  {
+    "id": "PY_HTTP_NO_TLS_VERIFY",
+    "language": "PYTHON",
+    "description": "TLS verification disabled in requests.",
+    "severity": "MEDIUM",
+    "cwe": "CWE-295",
+    "patterns": [
+      "requests\\.[a-zA-Z]+\\(.*?verify\\s*=\\s*False"
+    ],
+    "recommendedFix": "Enable certificate verification or pin certificates.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/295.html"
+    ]
+  },
+  {
+    "id": "PY_WEAK_HASH",
+    "language": "PYTHON",
+    "description": "Use of weak hash algorithms (MD5/SHA1).",
+    "severity": "MEDIUM",
+    "cwe": "CWE-327",
+    "patterns": [
+      "hashlib\\.(md5|sha1)\\("
+    ],
+    "recommendedFix": "Use SHA-256 or stronger.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/327.html"
+    ]
+  },
+  {
+    "id": "PY_OS_SYSTEM",
+    "language": "PYTHON",
+    "description": "os.system used for command execution.",
+    "severity": "MEDIUM",
+    "cwe": "CWE-78",
+    "patterns": [
+      "os\\.system\\("
+    ],
+    "recommendedFix": "Use subprocess without shell, validate inputs.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ]
+  }
+]

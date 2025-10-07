@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CPP001",
+    "cwe": "CWE-78",
+    "description": "Use of system() can lead to command injection",
+    "severity": "HIGH",
+    "patterns": ["system\\("]
+  },
+  {
+    "id": "CPP002",
+    "cwe": "CWE-120",
+    "description": "Use of strcpy() can cause buffer overflow",
+    "severity": "HIGH",
+    "patterns": ["strcpy\\("]
+  },
+  {
+    "id": "CPP003",
+    "cwe": "CWE-120",
+    "description": "Use of strcat() can cause buffer overflow",
+    "severity": "HIGH",
+    "patterns": ["strcat\\("]
+  },
+  {
+    "id": "CPP004",
+    "cwe": "CWE-120",
+    "description": "Use of sprintf() can cause buffer overflow",
+    "severity": "HIGH",
+    "patterns": ["sprintf\\("]
+  },
+  {
+    "id": "CPP005",
+    "cwe": "CWE-242",
+    "description": "Use of gets() is unsafe",
+    "severity": "HIGH",
+    "patterns": ["gets\\("]
+  },
+  {
+    "id": "CPP006",
+    "cwe": "CWE-120",
+    "description": "Use of scanf() without length specifier can cause buffer overflow",
+    "severity": "MEDIUM",
+    "patterns": ["scanf\\("]
+  }
+]

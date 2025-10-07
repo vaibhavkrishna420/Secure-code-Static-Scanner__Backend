@@ -1,0 +1,76 @@
+[
+  {
+    "id": "JAVA_CMD_EXEC",
+    "language": "JAVA",
+    "description": "Potential OS command injection via Runtime.exec or ProcessBuilder.",
+    "severity": "HIGH",
+    "cwe": "CWE-78",
+    "patterns": [
+      "Runtime\\.getRuntime\\(\\)\\.exec\\(",
+      "new\\s+ProcessBuilder\\("
+    ],
+    "recommendedFix": "Use parameterized commands and validate inputs. Avoid shell invocation.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ]
+  },
+  {
+    "id": "JAVA_SQL_INJECTION",
+    "language": "JAVA",
+    "description": "Possible SQL injection via string concatenation and Statement usage.",
+    "severity": "CRITICAL",
+    "cwe": "CWE-89",
+    "patterns": [
+      "Statement\\s+\\w+\\s*=\\s*\\w+\\.createStatement\\(",
+      "execute(Query|Update)\\([^)]*\\+[^)]*\\)"
+    ],
+    "recommendedFix": "Use PreparedStatement with parameterized queries.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ]
+  },
+  {
+    "id": "JAVA_INSECURE_DESERIALIZATION",
+    "language": "JAVA",
+    "description": "Insecure deserialization via ObjectInputStream.readObject().",
+    "severity": "HIGH",
+    "cwe": "CWE-502",
+    "patterns": [
+      "ObjectInputStream\\s*\\(",
+      "\\.readObject\\s*\\("
+    ],
+    "recommendedFix": "Avoid native Java serialization or use validation/whitelisting.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/502.html"
+    ]
+  },
+  {
+    "id": "JAVA_WEAK_HASH",
+    "language": "JAVA",
+    "description": "Use of weak hash algorithms like MD5/SHA-1.",
+    "severity": "MEDIUM",
+    "cwe": "CWE-327",
+    "patterns": [
+      "MessageDigest\\.getInstance\\(\\s*\"MD5\"\\s*\\)",
+      "MessageDigest\\.getInstance\\(\\s*\"SHA-1\"\\s*\\)"
+    ],
+    "recommendedFix": "Use SHA-256 or stronger.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/327.html"
+    ]
+  },
+  {
+    "id": "JAVA_HARDCODED_PASSWORD",
+    "language": "JAVA",
+    "description": "Hardcoded password/secret detected.",
+    "severity": "HIGH",
+    "cwe": "CWE-798",
+    "patterns": [
+      "(?:String\\s+)?(password|passwd|pwd)\\s*=\\s*\"[^\"]+\""
+    ],
+    "recommendedFix": "Use environment variables or a secrets manager.",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/798.html"
+    ]
+  }
+]
